@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apprendre le Sango</title>
+    <link href="bootstrap.min.css" rel="stylesheet">
+    <style>
+        .card-exercice { max-width: 500px; margin: 50px auto; border-radius: 20px; }
+        .btn-answer { transition: 0.2s; font-weight: bold; }
+    </style>
+</head>
+<body class="bg-light">
+
+<div class="container">
+    <div class="mt-4 mx-auto" style="max-width: 500px;">
+        <div class="progress" style="height: 12px;">
+            <div id="progressBar" class="progress-bar bg-success" style="width: 0%"></div>
+        </div>
+    </div>
+
+    <div class="card card-exercice shadow-sm p-4">
+        <div id="quiz-container">
+            <h3 class="text-center mb-4" id="questionText">Chargement...</h3>
+            
+            <div id="options" class="d-grid gap-3">
+                </div>
+
+            <div id="feedback" class="mt-4 text-center d-none">
+                <hr>
+                <p id="feedbackText" class="fw-bold"></p>
+                <button class="btn btn-primary w-100" onclick="nextQuestion()">Continuer</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "Comment dit-on 'Bonjour' ?", options: ["Balao", "Singila", "Mo yeke"], correct: 0 },
+        { q: "Comment dit-on 'Merci' ?", options: ["Mbi", "Singila", "Kiri"], correct: 1 },
+        { q: "Que signifie 'Mo yeke senge' ?", options: ["Je vais bien", "Comment vas-tu ?", "Au revoir"], correct: 0 }
+    ];
+
+    let currentIdx = 0;
+
+    function loadQuestion() {
+        const q = questions[currentIdx];
+        document.getElementById("questionText").innerText = q.q;
+        document.getElementById("feedback").classList.add("d-none");
+        const optionsDiv = document.getElementById("options");
+        optionsDiv.innerHTML = "";
+
+        q.options.forEach((opt, index) => {
+            const btn = document.createElement("button");
+            btn.className = "btn btn-outline-secondary btn-answer py-3";
+            btn.innerText = opt;
+            btn.onclick = () => checkAnswer(index);
+            optionsDiv.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(choice) {
+        const feedback = document.getElementById("feedback");
+        const feedbackText = document.getElementById("feedbackText");
+        
+        if(choice === questions[currentIdx].correct) {
+            feedbackText.innerText = "✅ Excellent !";
+            feedbackText.className = "text-success fw-bold";
+        } else {
+            feedbackText.innerText = "❌ Dommage ! La bonne réponse était : " + questions[currentIdx].options[questions[currentIdx].correct];
+            feedbackText.className = "text-danger fw-bold";
+        }
+        feedback.classList.remove("d-none");
+        let progress = ((currentIdx + 1) / questions.length) * 100;
+        document.getElementById("progressBar").style.width = progress + "%";
+    }
+
+    function nextQuestion() {
+        currentIdx++;
+        if(currentIdx < questions.length) {
+            loadQuestion();
+        } else {
+            document.getElementById("quiz-container").innerHTML = "<h2 class='text-center'>Félicitations ! 🎉</h2><p class='text-center'>Vous avez terminé la leçon de Sango.</p>";
+        }
+    }
+
+    loadQuestion();
+    window.onload = function() {
+        if(localStorage.getItem("niveau1_fini") === "true") {
+            let btn2 = document.getElementById("niveau2"); 
+            btn2.classList.remove("locked");
+            btn2.style.backgroundColor = "#58cc02"; 
+        }
+    }
+</script>
+
+</body>
+</html>

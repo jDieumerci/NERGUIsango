@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="sg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOBETNERGUILINGO - Apprendre le Sango</title>
+    <link href="bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-color: #58cc02;
+            --brand-dark: #46a302;
+            --duo-blue: #1cb0f6;
+            --duo-gray: #e5e5e5;
+        }
+body { 
+    font-family: 'Nunito', sans-serif; 
+    background-image: linear-gradient(rgba(145, 235, 29, 0.8), rgba(236, 230, 230, 0.8)), url('WIN_20251210_17_23_56_Pro.jpg'); 
+    background-attachment: fixed; 
+    background-size: cover; 
+    background-position: center;
+    color: #3c3c3c; 
+}
+.brand-header, .footer-nav {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+}
+        .brand-header {
+            background-color: white;
+            border-bottom: 2px solid var(--duo-gray);
+            padding: 15px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand-name {
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: var(--brand-color);
+            letter-spacing: 1px;
+            margin: 0;
+        }
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--duo-gray);
+            font-weight: 800;
+        }
+
+        .path-container { max-width: 400px; margin: 30px auto; padding-bottom: 100px; }
+
+        .unit-banner {
+            background-color: var(--brand-color);
+            color: white;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 0 var(--brand-dark);
+        }
+        .level-wrapper { display: flex; justify-content: center; margin-bottom: 35px; position: relative; }
+        
+        .level-circle {
+            width: 85px; height: 80px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.2rem; text-decoration: none;
+            transition: 0.1s; border: none;
+        }
+
+        .btn-unlocked { 
+            background-color: var(--brand-color); 
+            border-bottom: 8px solid var(--brand-dark); 
+            color: white; 
+        }
+
+        .btn-locked { 
+            background-color: var(--duo-gray); 
+            border-bottom: 8px solid #afafaf; 
+            color: #afafaf; 
+            pointer-events: none; 
+        }
+
+        .zigzag-right { transform: translateX(45px); }
+        .zigzag-left { transform: translateX(-45px); }
+        .footer-nav {
+            position: fixed; bottom: 0; width: 100%;
+            background: white; border-top: 2px solid var(--duo-gray);
+            display: flex; justify-content: space-around; padding: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+<header class="brand-header">
+    <h1 class="brand-name">KOBETNERGUILINGO</h1>
+</header>
+
+<div class="stats-bar">
+    <span class="text-danger">❤️ 5</span>
+    <span class="text-warning">🔥 3</span>
+    <span class="text-primary">💎 100</span>
+</div>
+
+<div class="container">
+    <div class="path-container">
+        
+        <div class="unit-banner">
+            <p class="text-uppercase fw-bold small opacity-75 mb-0">Unité 1</p>
+            <h4 class="fw-black mb-0">L'introduction au Sango</h4>
+        </div>
+
+        <div class="level-wrapper">
+            <a href="lecon.html" class="level-circle btn-unlocked">⭐</a>
+        </div>
+
+        <div class="level-wrapper zigzag-right">
+            <a href="lecon_famille.html" id="lvl-famille" class="level-circle btn-locked">👨‍👩‍👧</a>
+        </div>
+
+        <div class="level-wrapper zigzag-left">
+            <a href="#" id="lvl-nombres" class="level-circle btn-locked">🔢</a>
+        </div>
+
+        <div class="level-wrapper">
+            <a href="#" id="lvl-maison" class="level-circle btn-locked">🏠</a>
+        </div>
+
+    </div>
+</div>
+
+<footer class="footer-nav">
+    <span style="font-size: 1.5rem;">🏠</span>
+    <span style="font-size: 1.5rem; opacity: 0.3;">🏆</span>
+    <span style="font-size: 1.5rem; opacity: 0.3;">👤</span>
+</footer>
+
+<script>
+    window.onload = function() {
+        if(localStorage.getItem("niveau1_fini") === "true") {
+            const btnFamille = document.getElementById("lvl-famille");
+            btnFamille.classList.remove("btn-locked");
+            btnFamille.classList.add("btn-unlocked");
+            btnFamille.style.backgroundColor = "#ff4b4b";
+            btnFamille.style.borderBottomColor = "#d33131";
+        }
+        
+        if(localStorage.getItem("niveau2_fini") === "true") {
+            const btnNombres = document.getElementById("lvl-nombres");
+            btnNombres.classList.remove("btn-locked");
+            btnNombres.classList.add("btn-unlocked");
+            btnNombres.style.backgroundColor = "#1cb0f6"; 
+            btnNombres.style.borderBottomColor = "#1899d6";
+        }
+    };
+</script>
+
+</body>
+</html>
